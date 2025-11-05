@@ -1,4 +1,4 @@
-from http.client import HTTPException
+from fastapi import HTTPException
 
 from fastapi import FastAPI
 from typing import List,Optional
@@ -58,7 +58,7 @@ def get_todos(first_n : int = None):
 
 @api.post('/todos', response_model= Todo)
 def create_todo(todo : TodoCreate):
-    new_todo_id = max(todo.todo_id for todo in all_todos)+1
+    new_todo_id = max([todo.todo_id for todo in all_todos], default=0) + 1
 
     new_todo = Todo(todo_id= new_todo_id,
                     todo_name = todo.todo_name,
